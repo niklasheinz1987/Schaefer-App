@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAnimals } from '../hooks/useAnimals';
-import { useLocation } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { useLocation, Link } from 'react-router-dom';
+import { Search, ExternalLink } from 'lucide-react';
 
 const Abstammung = () => {
     const { animals } = useAnimals();
@@ -10,6 +10,13 @@ const Abstammung = () => {
 
     const getTier = (id) => animals.find(a => a.id === id);
     const getNachkommen = (id) => animals.filter(a => a.mutterId === id || a.vaterId === id);
+
+    const animalLinkStyle = {
+        color: 'var(--primary)',
+        textDecoration: 'underline',
+        textUnderlineOffset: '2px',
+        fontWeight: 500
+    };
 
     const filteredAnimals = animals.filter(animal =>
         Object.values(animal).some(val => String(val).toLowerCase().includes(searchTerm.toLowerCase()))
@@ -41,16 +48,35 @@ const Abstammung = () => {
                     return (
                         <div key={animal.id} className="card" style={{ padding: '1rem' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
-                                <h3 style={{ margin: 0, fontSize: '1.1rem' }}>{animal.ohrmarke} {animal.name ? `(${animal.name})` : ''}</h3>
+                                <h3 style={{ margin: 0, fontSize: '1.1rem' }}>
+                                    <Link
+                                        to={`/tier-bearbeiten/${animal.id}`}
+                                        title="Tierprofil öffnen"
+                                        style={{ color: 'var(--primary)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                                    >
+                                        <span>{animal.ohrmarke} {animal.name ? `(${animal.name})` : ''}</span>
+                                        <ExternalLink size={15} className="no-print" />
+                                    </Link>
+                                </h3>
                                 <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '12px', background: 'var(--background)' }}>{animal.geschlecht}</span>
                             </div>
 
                             <div style={{ fontSize: '0.875rem', marginBottom: '1rem' }}>
                                 <p style={{ margin: '0.25rem 0', color: 'var(--text-muted)' }}>
-                                    <strong>Mutter:</strong> {mutter ? `${mutter.ohrmarke} ${mutter.name ? `(${mutter.name})` : ''}` : '-'}
+                                    <strong>Mutter:</strong>{' '}
+                                    {mutter ? (
+                                        <Link to={`/tier-bearbeiten/${mutter.id}`} title="Tierprofil öffnen" style={animalLinkStyle}>
+                                            {mutter.ohrmarke} {mutter.name ? `(${mutter.name})` : ''}
+                                        </Link>
+                                    ) : '-'}
                                 </p>
                                 <p style={{ margin: '0.25rem 0', color: 'var(--text-muted)' }}>
-                                    <strong>Vater:</strong> {vater ? `${vater.ohrmarke} ${vater.name ? `(${vater.name})` : ''}` : '-'}
+                                    <strong>Vater:</strong>{' '}
+                                    {vater ? (
+                                        <Link to={`/tier-bearbeiten/${vater.id}`} title="Tierprofil öffnen" style={animalLinkStyle}>
+                                            {vater.ohrmarke} {vater.name ? `(${vater.name})` : ''}
+                                        </Link>
+                                    ) : '-'}
                                 </p>
                             </div>
 
@@ -60,7 +86,9 @@ const Abstammung = () => {
                                     <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.875rem', color: 'var(--primary)' }}>
                                         {nachkommen.map(nk => (
                                             <li key={nk.id} style={{ marginBottom: '0.25rem' }}>
-                                                {nk.ohrmarke} {nk.name ? `(${nk.name})` : ''} - {new Date(nk.geburtsdatum).getFullYear()}
+                                                <Link to={`/tier-bearbeiten/${nk.id}`} title="Tierprofil öffnen" style={animalLinkStyle}>
+                                                    {nk.ohrmarke} {nk.name ? `(${nk.name})` : ''} - {new Date(nk.geburtsdatum).getFullYear()}
+                                                </Link>
                                                 {nk.status && nk.status !== 'Aktiv' && (
                                                     <span style={{ marginLeft: '0.5rem', fontSize: '0.7rem', padding: '0.1rem 0.4rem', borderRadius: '8px', background: 'var(--background)', color: 'var(--text-muted)' }}>
                                                         {nk.status}
