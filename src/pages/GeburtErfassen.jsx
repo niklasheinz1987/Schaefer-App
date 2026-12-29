@@ -8,14 +8,20 @@ const GeburtErfassen = () => {
 
     const weiblicheTiere = animals.filter(a => a.geschlecht === 'Weiblich' && a.status === 'Aktiv');
     const maennlicheTiere = animals.filter(a => a.geschlecht === 'Männlich' && a.status === 'Aktiv');
-    const zuchtboecke = maennlicheTiere.filter(a => a.istZuchtbock);
-    const weitereMaennliche = maennlicheTiere.filter(a => !a.istZuchtbock);
 
     const [mutterSearch, setMutterSearch] = useState('');
     const filteredWeiblicheTiere = weiblicheTiere.filter(t => 
         t.ohrmarke.toLowerCase().includes(mutterSearch.toLowerCase()) || 
         (t.name && t.name.toLowerCase().includes(mutterSearch.toLowerCase()))
     );
+
+    const [vaterSearch, setVaterSearch] = useState('');
+    const filteredMaennlicheTiere = maennlicheTiere.filter(t =>
+        t.ohrmarke.toLowerCase().includes(vaterSearch.toLowerCase()) ||
+        (t.name && t.name.toLowerCase().includes(vaterSearch.toLowerCase()))
+    );
+    const zuchtboecke = filteredMaennlicheTiere.filter(a => a.istZuchtbock);
+    const weitereMaennliche = filteredMaennlicheTiere.filter(a => !a.istZuchtbock);
 
     const [formData, setFormData] = useState({
         ohrmarke: '',
@@ -112,6 +118,13 @@ const GeburtErfassen = () => {
                             </div>
                             <div>
                                 <label style={{ ...labelStyle, color: 'var(--primary-hover)' }}>Vatertier (Optional)</label>
+                                <input
+                                    type="text"
+                                    placeholder="Suchen (Ohrmarke, Name)..."
+                                    value={vaterSearch}
+                                    onChange={(e) => setVaterSearch(e.target.value)}
+                                    style={{ ...inputStyle, marginBottom: '0.5rem', padding: '0.4rem 0.75rem', fontSize: '0.8rem' }}
+                                />
                                 <select name="vaterId" value={formData.vaterId} onChange={handleChange} style={inputStyle}>
                                     <option value="">Unbekannt / Nicht in Liste</option>
                                     {zuchtboecke.length > 0 && (
