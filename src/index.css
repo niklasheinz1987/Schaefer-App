@@ -122,12 +122,37 @@ h2 {
 .sidebar-logo {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--primary);
   margin-bottom: 2rem;
   padding: 0 0.5rem;
+}
+
+.sidebar-logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar-close-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+}
+
+.mobile-header {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
 }
 
 .nav-links {
@@ -162,6 +187,217 @@ h2 {
   flex: 1;
   padding: 2rem;
   overflow-y: auto;
+  min-width: 0;
+}
+
+/* Responsive helpers */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-sort-group {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.desktop-only-table {
+  display: block;
+}
+
+.mobile-card-list {
+  display: none;
+}
+
+.mobile-item-card {
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.2);
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgb(0 0 0 / 0.45);
+    z-index: 50;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .form-grid-2,
+  .form-grid-2-1 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .filter-search {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .filter-bar select {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .filter-status {
+    grid-column: 1 / -1;
+  }
+
+  .filter-sort-group {
+    grid-column: 1 / -1;
+  }
+
+  .filter-sort-group select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .filter-sort-group .btn {
+    min-height: 42px;
+    white-space: nowrap;
+  }
+
+  .desktop-only-table {
+    display: none;
+  }
+
+  .mobile-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }
 
 /* Print Styles */
@@ -171,8 +407,15 @@ h2 {
   }
 
   .sidebar,
+  .mobile-header,
+  .sidebar-overlay,
+  .mobile-card-list,
   .no-print {
     display: none !important;
+  }
+
+  .desktop-only-table {
+    display: block !important;
   }
 
   .content {

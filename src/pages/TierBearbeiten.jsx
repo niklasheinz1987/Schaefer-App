@@ -109,7 +109,7 @@ const TierBearbeiten = () => {
 
             <div className="card">
                 <form onSubmit={handleSubmit}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+                    <div className="form-grid-2" style={{ marginBottom: '1.5rem' }}>
 
                         <div>
                             <label style={labelStyle}>Ohrmarke *</label>
@@ -225,7 +225,7 @@ const TierBearbeiten = () => {
                         />
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+                    <div className="form-actions">
                         <button type="button" onClick={() => navigate(-1)} className="btn btn-secondary">
                             Abbrechen
                         </button>

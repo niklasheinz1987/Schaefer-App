@@ -98,9 +98,9 @@ const Bestand = () => {
                 <h1>Tierbestand</h1>
             </div>
 
-            <div className="card" style={{ marginBottom: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <div style={{ flex: 1, minWidth: '200px', display: 'flex', alignItems: 'center', background: 'var(--background)', padding: '0.5rem 1rem', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
-                    <Search size={18} style={{ color: 'var(--text-muted)', marginRight: '0.5rem' }} />
+            <div className="card filter-bar" style={{ marginBottom: '1.5rem' }}>
+                <div className="filter-search" style={{ display: 'flex', alignItems: 'center', background: 'var(--background)', padding: '0.5rem 1rem', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
+                    <Search size={18} style={{ color: 'var(--text-muted)', marginRight: '0.5rem', flexShrink: 0 }} />
                     <input
                         type="text"
                         placeholder="Suchen (Ohrmarke, Name...)"
@@ -132,6 +132,7 @@ const Bestand = () => {
                 </select>
 
                 <select
+                    className="filter-status"
                     value={filterStatus}
                     onChange={(e) => setFilterStatus(e.target.value)}
                     style={{ padding: '0.5rem 1rem', borderRadius: 'var(--radius)', border: '1px solid var(--border)', background: 'var(--surface)' }}
@@ -142,7 +143,7 @@ const Bestand = () => {
                     <option value="Verstorben">Verstorben</option>
                 </select>
 
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <div className="filter-sort-group">
                     <select
                         value={sortField}
                         onChange={(e) => setSortField(e.target.value)}
@@ -176,7 +177,7 @@ const Bestand = () => {
                 </div>
             </div>
 
-            <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+            <div className="card desktop-only-table" style={{ padding: 0, overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                     <thead>
                         <tr style={{ borderBottom: '2px solid var(--border)' }}>
@@ -281,6 +282,111 @@ const Bestand = () => {
                         )}
                     </tbody>
                 </table>
+            </div>
+
+            <div className="mobile-card-list">
+                {filteredAnimals.length === 0 ? (
+                    <div className="mobile-item-card" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '2rem 1rem' }}>
+                        Keine Tiere gefunden.
+                    </div>
+                ) : (
+                    filteredAnimals.map((animal) => (
+                        <div key={animal.id} className="mobile-item-card">
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.75rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--border)' }}>
+                                <div>
+                                    <div style={{ fontWeight: 600, fontSize: '1.05rem' }}>{animal.ohrmarke}</div>
+                                    {animal.name && <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{animal.name}</div>}
+                                </div>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', justifyContent: 'flex-end' }}>
+                                    <span style={{
+                                        padding: '0.2rem 0.55rem',
+                                        borderRadius: '12px',
+                                        fontSize: '0.75rem',
+                                        fontWeight: 500,
+                                        background: animal.art === 'Schaf' ? 'var(--secondary)' : '#ffe3e6',
+                                        color: animal.art === 'Schaf' ? 'var(--primary-hover)' : 'var(--danger)'
+                                    }}>
+                                        {animal.art}
+                                    </span>
+                                    {animal.geschlecht === 'Männlich' && animal.istZuchtbock && (
+                                        <span style={{
+                                            padding: '0.2rem 0.55rem',
+                                            borderRadius: '12px',
+                                            fontSize: '0.75rem',
+                                            fontWeight: 600,
+                                            background: '#fff3cd',
+                                            color: '#856404'
+                                        }}>
+                                            ★ Zuchtbock
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem 0.75rem', fontSize: '0.875rem', marginBottom: '0.75rem' }}>
+                                <div>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Geschlecht</span>
+                                    <span>{animal.geschlecht}</span>
+                                </div>
+                                <div>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Rasse</span>
+                                    <span>{animal.rasse || '-'}</span>
+                                </div>
+                                <div>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Geburtsdatum</span>
+                                    <span>{animal.geburtsdatum ? new Date(animal.geburtsdatum).toLocaleDateString('de-DE') : '-'}</span>
+                                </div>
+                                <div>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Status</span>
+                                    <select
+                                        value={animal.status}
+                                        onChange={(e) => updateAnimal(animal.id, { status: e.target.value })}
+                                        style={{
+                                            width: '100%',
+                                            padding: '0.25rem 0.4rem',
+                                            borderRadius: 'var(--radius)',
+                                            border: '1px solid var(--border)',
+                                            background: 'var(--surface)',
+                                            fontFamily: 'inherit'
+                                        }}
+                                    >
+                                        <option value="Aktiv">Aktiv</option>
+                                        <option value="Verkauft">Verkauft</option>
+                                        <option value="Verstorben">Verstorben</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="no-print" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border)' }}>
+                                <button
+                                    onClick={() => navigate('/abstammung', { state: { searchTerm: animal.ohrmarke } })}
+                                    className="btn btn-primary"
+                                    style={{ padding: '0.5rem 0.6rem', fontSize: '0.8rem' }}
+                                >
+                                    <Network size={15} />
+                                    <span>Abstammung</span>
+                                </button>
+                                <button
+                                    onClick={() => navigate(`/tier-bearbeiten/${animal.id}`)}
+                                    className="btn btn-secondary"
+                                    style={{ padding: '0.5rem 0.6rem', fontSize: '0.8rem' }}
+                                >
+                                    <Edit size={15} />
+                                    <span>Bearbeiten</span>
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(animal.id)}
+                                    className="btn btn-danger"
+                                    style={{ padding: '0.5rem 0.7rem' }}
+                                    title="Löschen"
+                                    aria-label="Tier löschen"
+                                >
+                                    <Trash2 size={16} />
+                                </button>
+                            </div>
+                        </div>
+                    ))
+                )}
             </div>
         </div>
     );

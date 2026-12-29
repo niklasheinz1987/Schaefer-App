@@ -97,9 +97,9 @@ const GeburtErfassen = () => {
 
             <div className="card">
                 <form onSubmit={handleSubmit}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+                    <div className="form-grid-2" style={{ marginBottom: '1.5rem' }}>
 
-                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', padding: '1rem', background: 'var(--secondary)', borderRadius: 'var(--radius)' }}>
+                        <div className="form-grid-2" style={{ gridColumn: '1 / -1', padding: '1rem', background: 'var(--secondary)', borderRadius: 'var(--radius)' }}>
                             <div>
                                 <label style={{ ...labelStyle, color: 'var(--primary-hover)' }}>Muttertier (Optional)</label>
                                 <input 
@@ -198,7 +198,7 @@ const GeburtErfassen = () => {
                         <textarea name="bemerkungen" value={formData.bemerkungen} onChange={handleChange} style={{ ...inputStyle, minHeight: '80px', resize: 'vertical' }} />
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+                    <div className="form-actions">
                         <button type="button" onClick={() => navigate(-1)} className="btn btn-secondary">Abbrechen</button>
                         <button type="submit" className="btn btn-primary">Geburt speichern</button>
                     </div>

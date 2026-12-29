@@ -88,7 +88,7 @@ const Gesundheit = () => {
                             </optgroup>
                         </select>
                     </div>
-                    <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
+                    <div className="form-grid-2-1" style={{ gridColumn: '1 / -1' }}>
                         <div>
                             <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>Präparat / Medikament *</label>
                             <input type="text" name="medikament" value={formData.medikament} onChange={handleChange} style={inputStyle} required placeholder="z.B. Cydectin" />
@@ -98,13 +98,13 @@ const Gesundheit = () => {
                             <input type="text" name="dosierung" value={formData.dosierung} onChange={handleChange} style={inputStyle} placeholder="z.B. 2ml" />
                         </div>
                     </div>
-                    <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+                    <div className="form-actions" style={{ gridColumn: '1 / -1', marginTop: '0.5rem' }}>
                         <button type="submit" className="btn btn-primary">Eintrag speichern</button>
                     </div>
                 </form>
             </div>
 
-            <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+            <div className="card desktop-only-table" style={{ padding: 0, overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                     <thead>
                         <tr style={{ borderBottom: '2px solid var(--border)', background: 'var(--background)' }}>
@@ -139,6 +139,50 @@ const Gesundheit = () => {
                         )}
                     </tbody>
                 </table>
+            </div>
+
+            <div className="mobile-card-list">
+                {sortedTreatments.length === 0 ? (
+                    <div className="mobile-item-card" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '2rem 1rem' }}>
+                        Keine Einträge vorhanden.
+                    </div>
+                ) : (
+                    sortedTreatments.map(t => (
+                        <div key={t.id} className="mobile-item-card">
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--border)' }}>
+                                <div>
+                                    <span style={{ fontWeight: 600, fontSize: '1rem' }}>{t.typ}</span>
+                                    <span style={{ marginLeft: '0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                        {new Date(t.datum).toLocaleDateString('de-DE')}
+                                    </span>
+                                </div>
+                                <button
+                                    onClick={() => handleDelete(t.id)}
+                                    className="btn btn-danger no-print"
+                                    style={{ padding: '0.35rem 0.55rem' }}
+                                    title="Eintrag löschen"
+                                    aria-label="Eintrag löschen"
+                                >
+                                    <Trash2 size={15} />
+                                </button>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem 0.75rem', fontSize: '0.875rem' }}>
+                                <div style={{ gridColumn: '1 / -1' }}>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Tier(e)</span>
+                                    <span style={{ fontWeight: 500 }}>{getTierName(t.zieltier)}</span>
+                                </div>
+                                <div>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Präparat</span>
+                                    <span>{t.medikament}</span>
+                                </div>
+                                <div>
+                                    <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem' }}>Dosierung / Info</span>
+                                    <span>{t.dosierung || '-'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                )}
             </div>
         </div>
     );

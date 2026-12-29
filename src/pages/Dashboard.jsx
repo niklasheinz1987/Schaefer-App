@@ -18,7 +18,7 @@ const Dashboard = () => {
         <div>
             <h1 style={{ marginBottom: '1.5rem' }}>Dashboard</h1>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+            <div className="dashboard-grid">
                 <div className="card">
                     <h3 style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.5rem' }}>Aktiver Gesamtbestand</h3>
                     <p style={{ fontSize: '2rem', fontWeight: 'bold' }}>{aktiveTiere.length}</p>
