@@ -39,6 +39,8 @@ const Gesundheit = () => {
 
     const getTierName = (id) => {
         if (id === 'Alle') return 'Gesamter Bestand';
+        if (id === 'Alle Schafe') return 'Alle Schafe';
+        if (id === 'Alle Ziegen') return 'Alle Ziegen';
         const tier = animals.find(a => a.id === id);
         return tier ? `${tier.ohrmarke} ${tier.name ? `(${tier.name})` : ''}` : 'Unbekanntes Tier';
     };
@@ -74,10 +76,16 @@ const Gesundheit = () => {
                     <div>
                         <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>Betroffene Tiere</label>
                         <select name="zieltier" value={formData.zieltier} onChange={handleChange} style={inputStyle}>
-                            <option value="Alle">Gesamter Bestand</option>
-                            {animals.filter(a => a.status === 'Aktiv').map(a => (
-                                <option key={a.id} value={a.id}>{a.ohrmarke} {a.name ? `(${a.name})` : ''}</option>
-                            ))}
+                            <optgroup label="Gruppen">
+                                <option value="Alle">Gesamter Bestand</option>
+                                <option value="Alle Schafe">Alle Schafe</option>
+                                <option value="Alle Ziegen">Alle Ziegen</option>
+                            </optgroup>
+                            <optgroup label="Einzelne Tiere">
+                                {animals.filter(a => a.status === 'Aktiv').map(a => (
+                                    <option key={a.id} value={a.id}>{a.ohrmarke} {a.name ? `(${a.name})` : ''}</option>
+                                ))}
+                            </optgroup>
                         </select>
                     </div>
                     <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
