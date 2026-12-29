@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useAnimals } from '../hooks/useAnimals';
+import { useLocation } from 'react-router-dom';
 import { Search } from 'lucide-react';
 
 const Abstammung = () => {
     const { animals } = useAnimals();
-    const [searchTerm, setSearchTerm] = useState('');
+    const location = useLocation();
+    const [searchTerm, setSearchTerm] = useState(location.state?.searchTerm || '');
 
     const getTier = (id) => animals.find(a => a.id === id);
     const getNachkommen = (id) => animals.filter(a => a.mutterId === id || a.vaterId === id);
@@ -57,7 +59,14 @@ const Abstammung = () => {
                                 {nachkommen.length > 0 ? (
                                     <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.875rem', color: 'var(--primary)' }}>
                                         {nachkommen.map(nk => (
-                                            <li key={nk.id}>{nk.ohrmarke} {nk.name ? `(${nk.name})` : ''} - {new Date(nk.geburtsdatum).getFullYear()}</li>
+                                            <li key={nk.id} style={{ marginBottom: '0.25rem' }}>
+                                                {nk.ohrmarke} {nk.name ? `(${nk.name})` : ''} - {new Date(nk.geburtsdatum).getFullYear()}
+                                                {nk.status && nk.status !== 'Aktiv' && (
+                                                    <span style={{ marginLeft: '0.5rem', fontSize: '0.7rem', padding: '0.1rem 0.4rem', borderRadius: '8px', background: 'var(--background)', color: 'var(--text-muted)' }}>
+                                                        {nk.status}
+                                                    </span>
+                                                )}
+                                            </li>
                                         ))}
                                     </ul>
                                 ) : (

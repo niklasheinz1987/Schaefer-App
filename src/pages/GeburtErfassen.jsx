@@ -9,6 +9,12 @@ const GeburtErfassen = () => {
     const weiblicheTiere = animals.filter(a => a.geschlecht === 'Weiblich' && a.status === 'Aktiv');
     const maennlicheTiere = animals.filter(a => a.geschlecht === 'Männlich' && a.status === 'Aktiv');
 
+    const [mutterSearch, setMutterSearch] = useState('');
+    const filteredWeiblicheTiere = weiblicheTiere.filter(t => 
+        t.ohrmarke.toLowerCase().includes(mutterSearch.toLowerCase()) || 
+        (t.name && t.name.toLowerCase().includes(mutterSearch.toLowerCase()))
+    );
+
     const [formData, setFormData] = useState({
         ohrmarke: '',
         name: '',
@@ -77,9 +83,16 @@ const GeburtErfassen = () => {
                         <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', padding: '1rem', background: 'var(--secondary)', borderRadius: 'var(--radius)' }}>
                             <div>
                                 <label style={{ ...labelStyle, color: 'var(--primary-hover)' }}>Muttertier (Optional)</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="Suchen (Ohrmarke, Name)..." 
+                                    value={mutterSearch} 
+                                    onChange={(e) => setMutterSearch(e.target.value)}
+                                    style={{ ...inputStyle, marginBottom: '0.5rem', padding: '0.4rem 0.75rem', fontSize: '0.8rem' }}
+                                />
                                 <select name="mutterId" value={formData.mutterId} onChange={handleChange} style={inputStyle}>
                                     <option value="">Unbekannt / Nicht in Liste</option>
-                                    {weiblicheTiere.map(t => (
+                                    {filteredWeiblicheTiere.map(t => (
                                         <option key={t.id} value={t.id}>{t.ohrmarke} {t.name ? `(${t.name})` : ''} - {t.art}</option>
                                     ))}
                                 </select>
