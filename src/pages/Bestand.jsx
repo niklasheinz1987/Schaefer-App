@@ -33,7 +33,11 @@ const Bestand = () => {
 
     const filteredAnimals = animals.filter(animal => {
         const matchArt = filterArt === 'Alle' || animal.art === filterArt;
-        const matchGeschlecht = filterGeschlecht === 'Alle' || animal.geschlecht === filterGeschlecht;
+        const matchGeschlecht =
+            filterGeschlecht === 'Alle' ||
+            (filterGeschlecht === 'Zuchtbock'
+                ? animal.geschlecht === 'Männlich' && Boolean(animal.istZuchtbock)
+                : animal.geschlecht === filterGeschlecht);
         const matchStatus = filterStatus === 'Alle' || animal.status === filterStatus;
         const matchSearch = Object.values(animal).some(val =>
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
@@ -123,6 +127,7 @@ const Bestand = () => {
                 >
                     <option value="Alle">Alle Geschlechter</option>
                     <option value="Männlich">Männlich</option>
+                    <option value="Zuchtbock">Nur Zuchtböcke</option>
                     <option value="Weiblich">Weiblich</option>
                 </select>
 
@@ -222,7 +227,22 @@ const Bestand = () => {
                                             {animal.art}
                                         </span>
                                     </td>
-                                    <td style={{ padding: '1rem' }}>{animal.geschlecht}</td>
+                                    <td style={{ padding: '1rem' }}>
+                                        <span>{animal.geschlecht}</span>
+                                        {animal.geschlecht === 'Männlich' && animal.istZuchtbock && (
+                                            <span style={{
+                                                marginLeft: '0.5rem',
+                                                padding: '0.15rem 0.5rem',
+                                                borderRadius: '12px',
+                                                fontSize: '0.7rem',
+                                                fontWeight: 600,
+                                                background: '#fff3cd',
+                                                color: '#856404'
+                                            }}>
+                                                ★ Zuchtbock
+                                            </span>
+                                        )}
+                                    </td>
                                     <td style={{ padding: '1rem' }}>{animal.rasse || '-'}</td>
                                     <td style={{ padding: '1rem' }}>{animal.geburtsdatum ? new Date(animal.geburtsdatum).toLocaleDateString('de-DE') : '-'}</td>
                                     <td style={{ padding: '1rem' }}>

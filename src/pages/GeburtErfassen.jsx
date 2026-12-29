@@ -8,6 +8,8 @@ const GeburtErfassen = () => {
 
     const weiblicheTiere = animals.filter(a => a.geschlecht === 'Weiblich' && a.status === 'Aktiv');
     const maennlicheTiere = animals.filter(a => a.geschlecht === 'Männlich' && a.status === 'Aktiv');
+    const zuchtboecke = maennlicheTiere.filter(a => a.istZuchtbock);
+    const weitereMaennliche = maennlicheTiere.filter(a => !a.istZuchtbock);
 
     const [mutterSearch, setMutterSearch] = useState('');
     const filteredWeiblicheTiere = weiblicheTiere.filter(t => 
@@ -20,6 +22,7 @@ const GeburtErfassen = () => {
         name: '',
         art: 'Schaf',
         geschlecht: 'Weiblich',
+        istZuchtbock: false,
         rasse: '',
         geburtsdatum: new Date().toISOString().split('T')[0],
         mutterId: '',
@@ -29,7 +32,17 @@ const GeburtErfassen = () => {
     });
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
+        const { name, value, type, checked } = e.target;
+
+        if (type === 'checkbox') {
+            setFormData(prev => ({ ...prev, [name]: checked }));
+            return;
+        }
+
+        if (name === 'geschlecht' && value !== 'Männlich') {
+            setFormData(prev => ({ ...prev, geschlecht: value, istZuchtbock: false }));
+            return;
+        }
 
         // Auto-update Art based on Mutter
         if (name === 'mutterId' && value) {
@@ -101,9 +114,20 @@ const GeburtErfassen = () => {
                                 <label style={{ ...labelStyle, color: 'var(--primary-hover)' }}>Vatertier (Optional)</label>
                                 <select name="vaterId" value={formData.vaterId} onChange={handleChange} style={inputStyle}>
                                     <option value="">Unbekannt / Nicht in Liste</option>
-                                    {maennlicheTiere.map(t => (
-                                        <option key={t.id} value={t.id}>{t.ohrmarke} {t.name ? `(${t.name})` : ''} - {t.art}</option>
-                                    ))}
+                                    {zuchtboecke.length > 0 && (
+                                        <optgroup label="★ Zuchtböcke">
+                                            {zuchtboecke.map(t => (
+                                                <option key={t.id} value={t.id}>★ {t.ohrmarke} {t.name ? `(${t.name})` : ''} - {t.art}</option>
+                                            ))}
+                                        </optgroup>
+                                    )}
+                                    {weitereMaennliche.length > 0 && (
+                                        <optgroup label={zuchtboecke.length > 0 ? 'Weitere männliche Tiere' : 'Männliche Tiere'}>
+                                            {weitereMaennliche.map(t => (
+                                                <option key={t.id} value={t.id}>{t.ohrmarke} {t.name ? `(${t.name})` : ''} - {t.art}</option>
+                                            ))}
+                                        </optgroup>
+                                    )}
                                 </select>
                             </div>
                         </div>
@@ -132,6 +156,17 @@ const GeburtErfassen = () => {
                                 <option value="Weiblich">Weiblich</option>
                                 <option value="Männlich">Männlich</option>
                             </select>
+                            {formData.geschlecht === 'Männlich' && (
+                                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem', fontSize: '0.875rem', cursor: 'pointer', color: 'var(--primary-hover)', fontWeight: 500 }}>
+                                    <input
+                                        type="checkbox"
+                                        name="istZuchtbock"
+                                        checked={formData.istZuchtbock}
+                                        onChange={handleChange}
+                                    />
+                                    Als Zuchtbock markieren
+                                </label>
+                            )}
                         </div>
 
                         <div>

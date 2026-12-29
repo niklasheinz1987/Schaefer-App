@@ -58,7 +58,14 @@ const Abstammung = () => {
                                         <ExternalLink size={15} className="no-print" />
                                     </Link>
                                 </h3>
-                                <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '12px', background: 'var(--background)' }}>{animal.geschlecht}</span>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                                    {animal.geschlecht === 'Männlich' && animal.istZuchtbock && (
+                                        <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '0.2rem 0.5rem', borderRadius: '12px', background: '#fff3cd', color: '#856404' }}>
+                                            ★ Zuchtbock
+                                        </span>
+                                    )}
+                                    <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '12px', background: 'var(--background)' }}>{animal.geschlecht}</span>
+                                </div>
                             </div>
 
                             <div style={{ fontSize: '0.875rem', marginBottom: '1rem' }}>

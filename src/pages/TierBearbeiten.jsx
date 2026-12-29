@@ -12,13 +12,26 @@ const TierBearbeiten = () => {
         name: '',
         art: 'Schaf',
         geschlecht: 'Weiblich',
+        istZuchtbock: false,
         rasse: '',
         geburtsdatum: '',
+        vaterId: '',
         status: 'Aktiv',
         bemerkungen: ''
     });
 
     const [loading, setLoading] = useState(true);
+
+    const maennlicheTiere = animals.filter(a => a.geschlecht === 'Männlich' && a.id !== id);
+    const zuchtboecke = maennlicheTiere.filter(a => a.istZuchtbock);
+    const weitereMaennliche = maennlicheTiere.filter(a => !a.istZuchtbock);
+
+    const formatVaterLabel = (t, isZuchtbock = false) => {
+        const prefix = isZuchtbock ? '★ ' : '';
+        const namePart = t.name ? ` (${t.name})` : '';
+        const statusPart = t.status && t.status !== 'Aktiv' ? ` [${t.status}]` : '';
+        return `${prefix}${t.ohrmarke}${namePart} - ${t.art}${statusPart}`;
+    };
 
     useEffect(() => {
         if (animals.length > 0) {
@@ -29,8 +42,10 @@ const TierBearbeiten = () => {
                     name: animalToEdit.name || '',
                     art: animalToEdit.art || 'Schaf',
                     geschlecht: animalToEdit.geschlecht || 'Weiblich',
+                    istZuchtbock: Boolean(animalToEdit.istZuchtbock),
                     rasse: animalToEdit.rasse || '',
                     geburtsdatum: animalToEdit.geburtsdatum || '',
+                    vaterId: animalToEdit.vaterId || '',
                     status: animalToEdit.status || 'Aktiv',
                     bemerkungen: animalToEdit.bemerkungen || ''
                 });
@@ -43,7 +58,15 @@ const TierBearbeiten = () => {
     }, [animals, id, navigate]);
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
+        const { name, value, type, checked } = e.target;
+        if (type === 'checkbox') {
+            setFormData(prev => ({ ...prev, [name]: checked }));
+            return;
+        }
+        if (name === 'geschlecht' && value !== 'Männlich') {
+            setFormData(prev => ({ ...prev, geschlecht: value, istZuchtbock: false }));
+            return;
+        }
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
@@ -125,6 +148,17 @@ const TierBearbeiten = () => {
                                 <option value="Weiblich">Weiblich</option>
                                 <option value="Männlich">Männlich</option>
                             </select>
+                            {formData.geschlecht === 'Männlich' && (
+                                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem', fontSize: '0.875rem', cursor: 'pointer', color: 'var(--primary-hover)', fontWeight: 500 }}>
+                                    <input
+                                        type="checkbox"
+                                        name="istZuchtbock"
+                                        checked={formData.istZuchtbock}
+                                        onChange={handleChange}
+                                    />
+                                    Als Zuchtbock markieren
+                                </label>
+                            )}
                         </div>
 
                         <div>
@@ -155,6 +189,27 @@ const TierBearbeiten = () => {
                                 <option value="Aktiv">Aktiv</option>
                                 <option value="Verkauft">Verkauft</option>
                                 <option value="Verstorben">Verstorben</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label style={labelStyle}>Vatertier (Optional)</label>
+                            <select name="vaterId" value={formData.vaterId} onChange={handleChange} style={inputStyle}>
+                                <option value="">Unbekannt / Nicht in Liste</option>
+                                {zuchtboecke.length > 0 && (
+                                    <optgroup label="★ Zuchtböcke">
+                                        {zuchtboecke.map(t => (
+                                            <option key={t.id} value={t.id}>{formatVaterLabel(t, true)}</option>
+                                        ))}
+                                    </optgroup>
+                                )}
+                                {weitereMaennliche.length > 0 && (
+                                    <optgroup label={zuchtboecke.length > 0 ? 'Weitere männliche Tiere' : 'Männliche Tiere'}>
+                                        {weitereMaennliche.map(t => (
+                                            <option key={t.id} value={t.id}>{formatVaterLabel(t, false)}</option>
+                                        ))}
+                                    </optgroup>
+                                )}
                             </select>
                         </div>
 

@@ -11,6 +11,7 @@ const TierErfassen = () => {
         name: '',
         art: 'Schaf',
         geschlecht: 'Weiblich',
+        istZuchtbock: false,
         rasse: '',
         geburtsdatum: '',
         status: 'Aktiv',
@@ -18,7 +19,15 @@ const TierErfassen = () => {
     });
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
+        const { name, value, type, checked } = e.target;
+        if (type === 'checkbox') {
+            setFormData(prev => ({ ...prev, [name]: checked }));
+            return;
+        }
+        if (name === 'geschlecht' && value !== 'Männlich') {
+            setFormData(prev => ({ ...prev, geschlecht: value, istZuchtbock: false }));
+            return;
+        }
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
@@ -96,6 +105,17 @@ const TierErfassen = () => {
                                 <option value="Weiblich">Weiblich</option>
                                 <option value="Männlich">Männlich</option>
                             </select>
+                            {formData.geschlecht === 'Männlich' && (
+                                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem', fontSize: '0.875rem', cursor: 'pointer', color: 'var(--primary-hover)', fontWeight: 500 }}>
+                                    <input
+                                        type="checkbox"
+                                        name="istZuchtbock"
+                                        checked={formData.istZuchtbock}
+                                        onChange={handleChange}
+                                    />
+                                    Als Zuchtbock markieren
+                                </label>
+                            )}
                         </div>
 
                         <div>
